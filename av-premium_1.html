@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AV — Haute Couture</title>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Raleway:wght@100;200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --forest: #0D2418;
+  --deep: #091910;
+  --mid-green: #1A3D28;
+  --light-green: #2A5C3F;
+  --gold: #C8A45A;
+  --gold-light: #E2C27D;
+  --gold-dim: rgba(200,164,90,0.3);
+  --cream: #F5EFE0;
+  --off-white: #FAF7F0;
+  --text-dim: rgba(245,239,224,0.5);
+  --line: rgba(200,164,90,0.2);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: var(--deep);
+  color: var(--cream);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cur { position: fixed; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+.cur-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; transform: translate(-50%,-50%); transition: transform .08s; }
+.cur-ring { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; transform: translate(-50%,-50%); opacity: 0.6; transition: width .4s, height .4s, opacity .4s; }
+
+/* PRELOADER */
+#preloader {
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--deep);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 2rem;
+  transition: opacity 0.8s, visibility 0.8s;
+}
+#preloader.hide { opacity: 0; visibility: hidden; }
+.pre-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  opacity: 0;
+  animation: preIn 1s 0.3s forwards;
+}
+.pre-bar {
+  width: 200px; height: 1px;
+  background: var(--line);
+  position: relative; overflow: hidden;
+}
+.pre-bar::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold);
+  animation: barFill 1.5s 0.5s forwards ease-in-out;
+}
+@keyframes preIn { to { opacity: 1; } }
+@keyframes barFill { to { left: 0; } }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2.5rem 5rem;
+  transition: padding 0.4s, background 0.4s;
+}
+nav.compact {
+  padding: 1.5rem 5rem;
+  background: rgba(9,25,16,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-decoration: none;
+  position: relative;
+}
+.nav-logo::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0.3); transform-origin: left;
+  transition: transform 0.4s;
+}
+.nav-logo:hover::after { transform: scaleX(1); }
+
+.nav-links { display: flex; gap: 3.5rem; list-style: none; }
+.nav-links a {
+  font-weight: 200;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a::before {
+  content: '';
+  position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s;
+}
+.nav-links a:hover::before { width: 100%; }
+
+.nav-right {
+  display: flex; align-items: center; gap: 2rem;
+}
+.nav-cart {
+  font-weight: 200;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border: 1px solid var(--gold-dim);
+  padding: 0.6rem 1.4rem;
+  transition: background 0.3s, color 0.3s;
+}
+.nav-cart:hover { background: var(--gold); color: var(--deep); }
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+
+/* Animated video-like background using CSS */
+.hero-bg {
+  position: absolute; inset: 0;
+  background: var(--forest);
+  overflow: hidden;
+}
+
+.hero-bg canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(9,25,16,0.85) 0%,
+    rgba(9,25,16,0.4) 50%,
+    rgba(9,25,16,0.75) 100%
+  );
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 5rem;
+  max-width: 700px;
+}
+
+.hero-season {
+  font-weight: 200;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: slideIn 1s 1.8s forwards;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(4rem, 7vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: riseUp 1.2s 2s forwards;
+}
+
+.hero-title .line-gold { color: var(--gold); font-style: italic; }
+.hero-title .line-thin { font-weight: 200; font-size: 0.6em; letter-spacing: 0.2em; display: block; color: var(--text-dim); font-family: 'Raleway', sans-serif; margin-top: 0.5rem; }
+
+.hero-desc {
+  font-weight: 200;
+  font-size: 0.88rem;
+  line-height: 2;
+  color: var(--text-dim);
+  max-width: 380px;
+  margin-bottom: 3.5rem;
+  opacity: 0;
+  animation: fadeIn 1s 2.4s forwards;
+}
+
+.hero-cta {
+  display: flex; align-items: center; gap: 3rem;
+  opacity: 0;
+  animation: fadeIn 1s 2.7s forwards;
+}
+
+.btn-lux {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 1.1rem 3rem;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s;
+}
+.btn-lux::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--gold);
+  transform: translateX(-101%);
+  transition: transform 0.4s ease;
+}
+.btn-lux:hover { color: var(--deep); }
+.btn-lux:hover::before { transform: translateX(0); }
+.btn-lux span { position: relative; z-index: 1; }
+
+.hero-scroll {
+  display: flex; align-items: center; gap: 1rem;
+  font-weight: 200; font-size: 0.65rem;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--text-dim); text-decoration: none;
+}
+.scroll-line {
+  width: 50px; height: 1px;
+  background: var(--gold-dim);
+  position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold);
+  animation: scanLine 2s 3s infinite;
+}
+@keyframes scanLine {
+  0% { left: -100%; }
+  50% { left: 0%; }
+  100% { left: 100%; }
+}
+
+/* Hero side number */
+.hero-number {
+  position: absolute; right: 5rem; bottom: 6rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 12rem;
+  font-weight: 400;
+  color: rgba(200,164,90,0.06);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* TICKER */
+.ticker {
+  background: var(--gold);
+  padding: 0.9rem 0;
+  overflow: hidden;
+  position: relative;
+}
+.ticker-track {
+  display: flex; gap: 5rem;
+  animation: ticker 20s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--deep);
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.ticker-sep { font-style: normal; font-size: 0.5rem; opacity: 0.5; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* FEATURED */
+.featured {
+  padding: 10rem 5rem;
+  position: relative;
+}
+.featured::before {
+  content: 'KOLLEKSIYA';
+  position: absolute; top: 8rem; right: 5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  writing-mode: vertical-rl;
+  opacity: 0.4;
+}
+
+.sec-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 5rem;
+}
+.sec-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 200;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 4.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.sec-title em { font-style: italic; color: var(--gold); }
+.sec-link {
+  font-size: 0.68rem;
+  font-weight: 200;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 0.5rem;
+  transition: gap 0.3s;
+}
+.sec-link:hover { gap: 1.5rem; }
+.sec-link::after { content: '→'; }
+
+/* Product grid */
+.grid-asymm {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 3px;
+}
+
+.pcard {
+  position: relative;
+  overflow: hidden;
+  background: var(--mid-green);
+  cursor: none;
+}
+.pcard:first-child { grid-row: span 2; }
+
+.pcard-visual {
+  width: 100%; height: 100%;
+  min-height: 340px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+  position: relative;
+}
+.pcard:first-child .pcard-visual { min-height: 680px; }
+.pcard:hover .pcard-visual { transform: scale(1.05); }
+
+.pcard-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(9,25,16,0.9) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.4s;
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 2rem;
+}
+.pcard:hover .pcard-overlay { opacity: 1; }
+
+.pcard-add {
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--deep);
+  background: var(--gold);
+  border: none;
+  padding: 0.8rem 2rem;
+  cursor: none;
+  align-self: flex-start;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 0.4s 0.1s, opacity 0.4s 0.1s;
+}
+.pcard:hover .pcard-add { transform: translateY(0); opacity: 1; }
+
+.pcard-info {
+  padding: 1.5rem 1.2rem;
+  background: var(--forest);
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.pcard-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.pcard-price {
+  font-size: 0.78rem;
+  font-weight: 200;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* EDITORIAL */
+.editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 90vh;
+}
+.editorial-visual {
+  background: var(--mid-green);
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.editorial-visual::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 60%, var(--deep));
+}
+.ed-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 22rem;
+  font-weight: 400;
+  color: rgba(200,164,90,0.08);
+  line-height: 1;
+  position: absolute;
+  user-select: none;
+}
+.editorial-svg { position: relative; z-index: 1; }
+
+.editorial-text {
+  padding: 8rem 6rem;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  background: var(--deep);
+  position: relative;
+}
+.editorial-text::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+
+.ed-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--cream);
+  margin-bottom: 3rem;
+}
+.ed-quote span { color: var(--gold); }
+
+.ed-body {
+  font-weight: 200;
+  font-size: 0.88rem;
+  line-height: 2;
+  color: var(--text-dim);
+  margin-bottom: 3rem;
+  max-width: 420px;
+}
+
+.ed-stats {
+  display: flex; gap: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+.ed-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+}
+.ed-stat-label {
+  font-size: 0.65rem;
+  font-weight: 200;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 0.4rem;
+}
+
+/* LOOKBOOK */
+.lookbook {
+  padding: 10rem 5rem;
+  background: var(--forest);
+}
+
+.look-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin-top: 5rem;
+}
+.look-cell {
+  aspect-ratio: 2/3;
+  background: var(--mid-green);
+  overflow: hidden;
+  position: relative;
+  cursor: none;
+}
+.look-cell:nth-child(2) { margin-top: 4rem; }
+.look-cell:nth-child(4) { margin-top: -4rem; }
+.look-inner-img {
+  width: 100%; height: 100%;
+  transition: transform 0.7s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.look-cell:hover .look-inner-img { transform: scale(1.08); }
+.look-num {
+  position: absolute; top: 1.2rem; left: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7rem;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+/* PROCESS */
+.process {
+  padding: 10rem 5rem;
+  background: var(--deep);
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-top: 5rem;
+  border: 1px solid var(--line);
+}
+.process-step {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid var(--line);
+  position: relative;
+  transition: background 0.3s;
+}
+.process-step:last-child { border-right: none; }
+.process-step:hover { background: rgba(200,164,90,0.04); }
+.process-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  color: var(--gold-dim);
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+.process-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+.process-desc {
+  font-size: 0.82rem;
+  font-weight: 200;
+  line-height: 1.9;
+  color: var(--text-dim);
+}
+.process-line {
+  position: absolute; bottom: 0; left: 0;
+  height: 2px; width: 0;
+  background: var(--gold);
+  transition: width 0.5s ease;
+}
+.process-step:hover .process-line { width: 100%; }
+
+/* NEWSLETTER */
+.newsletter {
+  padding: 10rem 5rem;
+  background: var(--mid-green);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.nl-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(200,164,90,0.08) 0%, transparent 65%);
+}
+.nl-deco {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 600px; height: 600px;
+  border: 1px solid rgba(200,164,90,0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.nl-deco2 {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 400px; height: 400px;
+  border: 1px solid rgba(200,164,90,0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.nl-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 200;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  position: relative;
+}
+.nl-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 4vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.nl-title em { font-style: italic; color: var(--gold); }
+.nl-sub {
+  font-size: 0.85rem;
+  font-weight: 200;
+  color: var(--text-dim);
+  margin-bottom: 4rem;
+  position: relative;
+}
+.nl-form {
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto;
+  border: 1px solid var(--gold-dim);
+  position: relative;
+  background: rgba(9,25,16,0.5);
+}
+.nl-input {
+  flex: 1;
+  background: transparent;
+  border: none; outline: none;
+  padding: 1.1rem 1.8rem;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 200;
+  font-size: 0.85rem;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+}
+.nl-input::placeholder { color: rgba(245,239,224,0.3); }
+.nl-btn {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 1.1rem 2rem;
+  background: var(--gold);
+  color: var(--deep);
+  border: none;
+  cursor: none;
+  transition: background 0.3s;
+}
+.nl-btn:hover { background: var(--gold-light); }
+
+/* FOOTER */
+footer {
+  background: var(--deep);
+  border-top: 1px solid var(--line);
+  padding: 6rem 5rem 3rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 5rem;
+  margin-bottom: 5rem;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid var(--line);
+}
+.foot-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+.foot-desc {
+  font-size: 0.82rem;
+  font-weight: 200;
+  line-height: 1.9;
+  color: var(--text-dim);
+  max-width: 240px;
+  margin-bottom: 2rem;
+}
+.foot-social { display: flex; gap: 1.5rem; }
+.foot-social a {
+  font-size: 0.65rem;
+  font-weight: 200;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.foot-social a:hover { color: var(--gold); }
+
+.foot-col h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+}
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.foot-col a {
+  font-size: 0.8rem;
+  font-weight: 200;
+  color: var(--text-dim);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s, letter-spacing 0.3s;
+}
+.foot-col a:hover { color: var(--cream); letter-spacing: 0.1em; }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p {
+  font-size: 0.72rem;
+  font-weight: 200;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(50px); transition: opacity 1s ease, transform 1s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 1s ease, transform 1s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+/* KEYFRAMES */
+@keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+@keyframes riseUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { to { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo">AV</div>
+  <div class="pre-bar"></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cur" id="curDot"><div class="cur-dot"></div></div>
+<div class="cur" id="curRing"><div class="cur-ring"></div></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">AV</a>
+  <ul class="nav-links">
+    <li><a href="#">Kolleksiya</a></li>
+    <li><a href="#">Haute Couture</a></li>
+    <li><a href="#">Lookbook</a></li>
+    <li><a href="#">Haqqımızda</a></li>
+    <li><a href="#">Mağaza</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#" class="nav-cart">Səbət — 0</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <canvas id="heroCanvas"></canvas>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-season">Payız / Qış 2025 — Haute Couture</p>
+    <h1 class="hero-title">
+      L'Art<br>
+      <span class="line-gold">de Vivre</span>
+      <span class="line-thin">Yaşamaq Sənəti</span>
+    </h1>
+    <p class="hero-desc">AV haute couture — hər tikişdə bir hekayə, hər parçada sonsuz dəqiqlik. Azərbaycanın ən eksklyuziv geyim ateliyesi.</p>
+    <div class="hero-cta">
+      <a href="#collection" class="btn-lux"><span>Kolleksiyanı Kəşf Et</span></a>
+      <a href="#" class="hero-scroll">
+        <span class="scroll-line"></span>
+        Aşağı Diyirlə
+      </a>
+    </div>
+  </div>
+  <div class="hero-number">01</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item">Haute Couture <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Əl Tikişi <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Premium Silk <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Eksklyuziv Dizayn <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Bakı — Paris — Milano <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">AV Atelier 2025 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Haute Couture <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Əl Tikişi <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Premium Silk <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Eksklyuziv Dizayn <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Bakı — Paris — Milano <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">AV Atelier 2025 <span class="ticker-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTION -->
+<section class="featured" id="collection">
+  <div class="sec-head reveal">
+    <div>
+      <p class="sec-eyebrow">Seçilmiş Parçalar</p>
+      <h2 class="sec-title">Yeni<br><em>Kolleksiya</em></h2>
+    </div>
+    <a href="#" class="sec-link">Hamısına Bax</a>
+  </div>
+
+  <div class="grid-asymm">
+    <div class="pcard">
+      <div class="pcard-visual" style="background: linear-gradient(160deg, #1A3D28 0%, #0D2418 100%);">
+        <svg viewBox="0 0 340 620" width="55%" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="170" cy="60" rx="42" ry="52" fill="#C9A070"/>
+          <path d="M85 120 L170 105 L255 120 L275 530 L170 545 L65 530 Z" fill="#0D2418"/>
+          <path d="M170 105 L138 155 L170 178 L202 155 Z" fill="#091910"/>
+          <path d="M85 120 L42 138 L24 340 L72 333 L81 200 Z" fill="#0D2418"/>
+          <path d="M255 120 L298 138 L316 340 L268 333 L259 200 Z" fill="#0D2418"/>
+          <rect x="85" y="310" width="170" height="6" fill="#C8A45A" opacity="0.5"/>
+          <rect x="105" y="335" width="130" height="2" fill="#C8A45A" opacity="0.2"/>
+          <text x="148" y="430" font-family="Playfair Display, serif" font-size="18" fill="#C8A45A" opacity="0.4" font-style="italic">AV</text>
+          <path d="M100 530 L92 610 L132 610 L170 545 L208 610 L248 610 L240 530 Z" fill="#091910"/>
+          <path d="M92 596" fill="#C8A45A"/>
+          <rect x="88" y="600" width="10" height="14" fill="#C8A45A" opacity="0.7"/>
+          <rect x="238" y="600" width="10" height="14" fill="#C8A45A" opacity="0.7"/>
+        </svg>
+        <div class="pcard-overlay">
+          <button class="pcard-add">Səbətə Əlavə Et</button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <span class="pcard-name">Le Manteau Noir</span>
+        <span class="pcard-price">₼ 2,400</span>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-visual" style="background: linear-gradient(160deg, #2A5C3F 0%, #1A3D28 100%);">
+        <svg viewBox="0 0 280 380" width="62%" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="140" cy="48" rx="36" ry="44" fill="#C9A070"/>
+          <path d="M75 95 L140 80 L205 95 L215 290 L140 302 L65 290 Z" fill="#C8A45A" opacity="0.15"/>
+          <path d="M75 95 L140 80 L205 95 L215 290 L140 302 L65 290 Z" fill="none" stroke="#C8A45A" stroke-width="1" opacity="0.4"/>
+          <path d="M140 80 L114 116 L140 132 L166 116 Z" fill="#C8A45A" opacity="0.2"/>
+          <path d="M75 95 L44 108 L32 240 L68 235 L73 158 Z" fill="#C8A45A" opacity="0.15"/>
+          <path d="M205 95 L236 108 L248 240 L212 235 L207 158 Z" fill="#C8A45A" opacity="0.15"/>
+          <path d="M75 290 L70 370 L106 370 L140 305 L174 370 L210 370 L205 290 Z" fill="#C8A45A" opacity="0.12"/>
+          <line x1="120" y1="195" x2="120" y2="290" stroke="#C8A45A" stroke-width="0.8" opacity="0.3"/>
+          <line x1="160" y1="195" x2="160" y2="290" stroke="#C8A45A" stroke-width="0.8" opacity="0.3"/>
+        </svg>
+        <div class="pcard-overlay">
+          <button class="pcard-add">Səbətə Əlavə Et</button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <span class="pcard-name">Robe Dorée</span>
+        <span class="pcard-price">₼ 1,850</span>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-visual" style="background: linear-gradient(160deg, #1A3D28 0%, #2A5C3F 100%);">
+        <svg viewBox="0 0 280 380" width="62%" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="140" cy="48" rx="36" ry="44" fill="#C9A070"/>
+          <path d="M65 92 L140 78 L215 92 L220 200 L140 208 L60 200 Z" fill="#F5EFE0" opacity="0.9"/>
+          <path d="M140 78 L112 112 L140 128 L168 112 Z" fill="#E2D8C8"/>
+          <path d="M60 200 L55 370 L102 370 L140 215 L178 370 L225 370 L220 200 Z" fill="#0D2418"/>
+          <rect x="60" y="196" width="160" height="8" fill="#C8A45A" opacity="0.3"/>
+          <line x1="96" y1="220" x2="90" y2="370" stroke="#C8A45A" stroke-width="0.5" opacity="0.2"/>
+          <line x1="184" y1="220" x2="190" y2="370" stroke="#C8A45A" stroke-width="0.5" opacity="0.2"/>
+        </svg>
+        <div class="pcard-overlay">
+          <button class="pcard-add">Səbətə Əlavə Et</button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <span class="pcard-name">La Chemise Blanche</span>
+        <span class="pcard-price">₼ 980</span>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-visual" style="background: linear-gradient(160deg, #0D2418 0%, #1A3D28 100%);">
+        <svg viewBox="0 0 280 380" width="62%" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="140" cy="48" rx="36" ry="44" fill="#C9A070"/>
+          <path d="M72 88 L140 75 L208 88 L214 185 L140 192 L66 185 Z" fill="#2A5C3F"/>
+          <path d="M140 75 L115 110 L140 124 L165 110 Z" fill="#1A3D28"/>
+          <path d="M66 185 L60 370 L108 370 L140 198 L172 370 L220 370 L214 185 Z" fill="#C8A45A" opacity="0.85"/>
+          <rect x="66" y="182" width="148" height="6" fill="#0D2418" opacity="0.6"/>
+          <path d="M66 185 L72 88" stroke="#C8A45A" stroke-width="0.5" opacity="0.2" fill="none"/>
+          <path d="M214 185 L208 88" stroke="#C8A45A" stroke-width="0.5" opacity="0.2" fill="none"/>
+        </svg>
+        <div class="pcard-overlay">
+          <button class="pcard-add">Səbətə Əlavə Et</button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <span class="pcard-name">Jupe en Or</span>
+        <span class="pcard-price">₼ 1,200</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<section class="editorial">
+  <div class="editorial-visual reveal-left">
+    <div class="ed-number">AV</div>
+    <svg class="editorial-svg" viewBox="0 0 400 600" width="65%" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="200" cy="72" rx="50" ry="62" fill="#C9A070"/>
+      <path d="M92 140 L200 120 L308 140 L328 540 L200 558 L72 540 Z" fill="#0D1F15"/>
+      <path d="M200 120 L164 178 L200 202 L236 178 Z" fill="#091910"/>
+      <path d="M92 140 L48 160 L28 400 L82 392 L90 240 Z" fill="#0D1F15"/>
+      <path d="M308 140 L352 160 L372 400 L318 392 L310 240 Z" fill="#0D1F15"/>
+      <rect x="92" y="370" width="216" height="7" fill="#C8A45A" opacity="0.6"/>
+      <rect x="112" y="395" width="176" height="2" fill="#C8A45A" opacity="0.25"/>
+      <text x="168" y="488" font-family="Playfair Display, serif" font-size="24" fill="#C8A45A" opacity="0.35" font-style="italic">AV</text>
+      <path d="M120 540 L112 590 L156 590 L200 550 L244 590 L288 590 L280 540 Z" fill="#091910"/>
+      <rect x="108" y="582" width="12" height="16" fill="#C8A45A" opacity="0.8"/>
+      <rect x="276" y="582" width="12" height="16" fill="#C8A45A" opacity="0.8"/>
+      <!-- Decorative collar/necklace -->
+      <circle cx="200" cy="215" r="4" fill="#C8A45A" opacity="0.6"/>
+      <circle cx="180" cy="220" r="2.5" fill="#C8A45A" opacity="0.4"/>
+      <circle cx="220" cy="220" r="2.5" fill="#C8A45A" opacity="0.4"/>
+      <circle cx="162" cy="232" r="2" fill="#C8A45A" opacity="0.3"/>
+      <circle cx="238" cy="232" r="2" fill="#C8A45A" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="editorial-text reveal">
+    <p class="sec-eyebrow">Bizim Fəlsəfəmiz</p>
+    <blockquote class="ed-quote">
+      "Geyim, <span>xarakteri</span><br>görünən edən<br>sənətdir."
+    </blockquote>
+    <p class="ed-body">AV Atelier — hər kolleksiyasını bir manifesto kimi hazırlayır. Zaman keçməyən kəsimlər, əl ilə seçilmiş parçalar və Azərbaycanın zəngin mədəni irsindən ilham alınan motivlər. Biz sadəcə geyim deyil, miras yaradırıq.</p>
+    <a href="#" class="btn-lux"><span>Atelier Haqqında</span></a>
+    <div class="ed-stats">
+      <div>
+        <div class="ed-stat-num">8+</div>
+        <div class="ed-stat-label">Il Atelier</div>
+      </div>
+      <div>
+        <div class="ed-stat-num">340+</div>
+        <div class="ed-stat-label">Unikal Parça</div>
+      </div>
+      <div>
+        <div class="ed-stat-num">18K+</div>
+        <div class="ed-stat-label">Müştəri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="lookbook reveal">
+  <div class="sec-head">
+    <div>
+      <p class="sec-eyebrow">Lookbook 2025</p>
+      <h2 class="sec-title">Üslub<br><em>Anları</em></h2>
+    </div>
+    <a href="#" class="sec-link">Bütün Lookbook</a>
+  </div>
+  <div class="look-grid">
+    <div class="look-cell" style="background: linear-gradient(160deg,#1A3D28,#0D2418);">
+      <div class="look-inner-img">
+        <svg viewBox="0 0 220 320" width="65%">
+          <ellipse cx="110" cy="45" rx="32" ry="38" fill="#C9A070"/>
+          <path d="M60 85 L110 74 L160 85 L168 250 L110 258 L52 250 Z" fill="#0D2418"/>
+          <path d="M52 250 L48 320 L84 320 L110 260 L136 320 L172 320 L168 250 Z" fill="#C8A45A" opacity="0.8"/>
+          <rect x="52" y="247" width="116" height="5" fill="#C8A45A" opacity="0.4"/>
+        </svg>
+      </div>
+      <span class="look-num">01</span>
+    </div>
+    <div class="look-cell" style="background: linear-gradient(160deg,#2A5C3F,#1A3D28);">
+      <div class="look-inner-img">
+        <svg viewBox="0 0 220 320" width="65%">
+          <ellipse cx="110" cy="45" rx="32" ry="38" fill="#8B7355"/>
+          <path d="M55 82 L110 70 L165 82 L172 260 L110 268 L48 260 Z" fill="#F5EFE0" opacity="0.9"/>
+          <path d="M110 70 L88 102 L110 116 L132 102 Z" fill="#E2D8C8"/>
+          <path d="M48 260 L44 320 L82 320 L110 268 L138 320 L176 320 L172 260 Z" fill="#1A3D28"/>
+        </svg>
+      </div>
+      <span class="look-num">02</span>
+    </div>
+    <div class="look-cell" style="background: linear-gradient(160deg,#0D2418,#1A3D28);">
+      <div class="look-inner-img">
+        <svg viewBox="0 0 220 320" width="65%">
+          <ellipse cx="110" cy="45" rx="32" ry="38" fill="#C9A070"/>
+          <path d="M52 82 L110 70 L168 82 L174 180 L110 186 L46 180 Z" fill="#C8A45A" opacity="0.15"/>
+          <path d="M52 82 L110 70 L168 82 L174 180 L110 186 L46 180 Z" fill="none" stroke="#C8A45A" stroke-width="1" opacity="0.5"/>
+          <path d="M46 180 L40 320 L84 320 L110 190 L136 320 L180 320 L174 180 Z" fill="#0D2418"/>
+          <rect x="46" y="177" width="128" height="5" fill="#C8A45A" opacity="0.4"/>
+        </svg>
+      </div>
+      <span class="look-num">03</span>
+    </div>
+    <div class="look-cell" style="background: linear-gradient(160deg,#1A3D28,#2A5C3F);">
+      <div class="look-inner-img">
+        <svg viewBox="0 0 220 320" width="65%">
+          <ellipse cx="110" cy="45" rx="32" ry="38" fill="#8B7355"/>
+          <path d="M58 82 L110 70 L162 82 L168 260 L110 268 L52 260 Z" fill="#2A5C3F"/>
+          <path d="M110 70 L88 104 L110 116 L132 104 Z" fill="#1A3D28"/>
+          <rect x="58" y="185" width="110" height="5" fill="#C8A45A" opacity="0.5"/>
+          <text x="96" y="230" font-family="Playfair Display, serif" font-size="14" fill="#C8A45A" opacity="0.4" font-style="italic">AV</text>
+          <path d="M52 260 L48 320 L82 320 L110 268 L138 320 L172 320 L168 260 Z" fill="#1A3D28"/>
+        </svg>
+      </div>
+      <span class="look-num">04</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process reveal">
+  <div class="sec-head" style="margin-bottom:0;">
+    <div>
+      <p class="sec-eyebrow">Bizim Proses</p>
+      <h2 class="sec-title">Necə<br><em>Yaradırıq</em></h2>
+    </div>
+  </div>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="process-num">01</div>
+      <div class="process-title">İlham</div>
+      <div class="process-desc">Azərbaycanın zəngin mədəni irsindən, təbiətindən və müasir dünya modasından ilham alırıq.</div>
+      <div class="process-line"></div>
+    </div>
+    <div class="process-step">
+      <div class="process-num">02</div>
+      <div class="process-title">Dizayn</div>
+      <div class="process-desc">Hər parça üçün onlarla eskiz hazırlanır. Yalnız ən mükəmməli seçilir.</div>
+      <div class="process-line"></div>
+    </div>
+    <div class="process-step">
+      <div class="process-num">03</div>
+      <div class="process-title">Toxuma</div>
+      <div class="process-desc">İtaliya, Fransa və Azərbaycandan gətirilmiş premium parçalar əl ilə seçilir.</div>
+      <div class="process-line"></div>
+    </div>
+    <div class="process-step">
+      <div class="process-num">04</div>
+      <div class="process-title">Atelier</div>
+      <div class="process-desc">Hər tikişi, hər detalı usta əllər tərəfindən mükəmməlliklə hazırlanır.</div>
+      <div class="process-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter reveal">
+  <div class="nl-bg"></div>
+  <div class="nl-deco"></div>
+  <div class="nl-deco2"></div>
+  <p class="nl-eyebrow">Eksklyuziv Üzvlük</p>
+  <h2 class="nl-title">İlk Olun,<br><em>Fərqli Olun</em></h2>
+  <p class="nl-sub">Yeni kolleksiyalardan, xüsusi təkliflərdən və atelier tədbirlərindən ilk xəbər dar olun.</p>
+  <div class="nl-form">
+    <input type="email" class="nl-input" placeholder="E-poçt ünvanınız...">
+    <button class="nl-btn" id="nlBtn">Qoşulun</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="foot-logo">AV</a>
+      <p class="foot-desc">Hər parçada bir hekayə, hər tikişdə sonsuz dəqiqlik. Azərbaycanın ən eksklyuziv haute couture ateliyesi.</p>
+      <div class="foot-social">
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Kəşf Et</h4>
+      <ul>
+        <li><a href="#">Yeni Kolleksiya</a></li>
+        <li><a href="#">Haute Couture</a></li>
+        <li><a href="#">Qadın</a></li>
+        <li><a href="#">Kişi</a></li>
+        <li><a href="#">Aksesuar</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Atelier</h4>
+      <ul>
+        <li><a href="#">Haqqımızda</a></li>
+        <li><a href="#">Prosesimiz</a></li>
+        <li><a href="#">Karyera</a></li>
+        <li><a href="#">Mətbuat</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Müştəri</h4>
+      <ul>
+        <li><a href="#">Çatdırılma</a></li>
+        <li><a href="#">Qaytarma</a></li>
+        <li><a href="#">Ölçü Bələdçisi</a></li>
+        <li><a href="#">Əlaqə</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 AV Atelier. Bütün hüquqlar qorunur.</p>
+    <p>Bakı, Azərbaycan — Haute Couture</p>
+  </div>
+</footer>
+
+<script>
+// PRELOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hide');
+  }, 2200);
+});
+
+// CURSOR
+const dot = document.getElementById('curDot');
+const ring = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+(function loop(){
+  rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    ring.querySelector('.cur-ring').style.width='65px';
+    ring.querySelector('.cur-ring').style.height='65px';
+    ring.querySelector('.cur-ring').style.opacity='0.3';
+  });
+  el.addEventListener('mouseleave',()=>{
+    ring.querySelector('.cur-ring').style.width='40px';
+    ring.querySelector('.cur-ring').style.height='40px';
+    ring.querySelector('.cur-ring').style.opacity='0.6';
+  });
+});
+
+// NAV COMPACT
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=> nav.classList.toggle('compact', scrollY>80));
+
+// HERO CANVAS — particle/silk animation
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = canvas.offsetWidth;
+canvas.height = canvas.offsetHeight;
+window.addEventListener('resize', ()=>{
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+});
+
+const particles = Array.from({length:80}, ()=>({
+  x: Math.random()*canvas.width,
+  y: Math.random()*canvas.height,
+  r: Math.random()*1.5+0.3,
+  vx: (Math.random()-0.5)*0.3,
+  vy: (Math.random()-0.5)*0.3,
+  a: Math.random()*0.6+0.1
+}));
+
+// Silk wave lines
+const waves = Array.from({length:6}, (_, i)=>({
+  phase: i*(Math.PI*2/6),
+  amplitude: 60+i*20,
+  freq: 0.003+i*0.001,
+  speed: 0.008+i*0.002,
+  y: canvas.height*(0.2+i*0.13),
+  opacity: 0.04+i*0.01
+}));
+
+let t=0;
+function drawHero(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Dark green gradient base
+  const grad = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  grad.addColorStop(0,'#0D2418');
+  grad.addColorStop(0.5,'#1A3D28');
+  grad.addColorStop(1,'#091910');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // Silk wave lines
+  waves.forEach(w=>{
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(200,164,90,${w.opacity})`;
+    ctx.lineWidth = 1;
+    for(let x=0; x<=canvas.width; x+=2){
+      const y = w.y + Math.sin(x*w.freq + t*w.speed + w.phase)*w.amplitude;
+      x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  });
+
+  // Radial glow
+  const glow = ctx.createRadialGradient(canvas.width*0.7, canvas.height*0.4, 0, canvas.width*0.7, canvas.height*0.4, canvas.width*0.5);
+  glow.addColorStop(0, 'rgba(200,164,90,0.06)');
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // Particles
+  particles.forEach(p=>{
+    p.x += p.vx; p.y += p.vy;
+    if(p.x<0) p.x=canvas.width;
+    if(p.x>canvas.width) p.x=0;
+    if(p.y<0) p.y=canvas.height;
+    if(p.y>canvas.height) p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(200,164,90,${p.a})`;
+    ctx.fill();
+  });
+
+  t++;
+  requestAnimationFrame(drawHero);
+}
+drawHero();
+
+// SCROLL REVEAL
+const revEls = document.querySelectorAll('.reveal, .reveal-left');
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+},{threshold:0.1});
+revEls.forEach(r=>revObs.observe(r));
+
+// TICKER DUPLICATE
+const tt = document.getElementById('tickerTrack');
+tt.innerHTML += tt.innerHTML;
+
+// NEWSLETTER
+document.getElementById('nlBtn').addEventListener('click',()=>{
+  const inp = document.querySelector('.nl-input');
+  if(inp.value){ inp.value=''; inp.placeholder='Təşəkkür edirik ✓'; }
+});
+</script>
+</body>
+</html>
